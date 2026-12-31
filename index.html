@@ -23,7 +23,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,select,input{min-height:40px;font:inherit}
 a{color:var(--green)}
-.hero{background:linear-gradient(150deg,var(--green-d),var(--green) 70%);color:#fff;padding:26px 18px 20px}
+.hero{background:linear-gradient(150deg,var(--green-d),var(--green) 70%);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 18px}
+.hero h1,.hero p,.stats{max-width:944px;margin-left:auto;margin-right:auto}
 @media (prefers-color-scheme: dark){.hero{background:linear-gradient(150deg,#0d2f1a,#1e6b3a 75%)}}
 .hero h1{margin:0 0 6px;font-size:1.55rem;letter-spacing:.02em}
 .hero p{margin:0;opacity:.88;font-size:.92rem;line-height:1.55}
@@ -32,7 +33,8 @@ a{color:var(--green)}
 .stat b{display:block;font-size:1.25rem}
 .stat span{font-size:.78rem;opacity:.85}
 .wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px}
-.controls{position:sticky;top:0;background:var(--bg);padding:10px 0 8px;z-index:5}
+/* 篩選列不固定：sticky 時高篩選列會蓋住捲動中的卡片、文字互相重疊 */
+.controls{position:static;background:transparent;padding:10px 0 8px}
 .search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:1rem}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 select{flex:1;min-width:130px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -117,13 +119,51 @@ td small.price-date{display:block;color:var(--sub);font-size:.72rem;font-weight:
 .rprice small{display:block;color:var(--sub);font-size:.78rem;margin-top:3px}
 .rprice .pending{color:var(--sub)}
 @media(max-width:420px){.rinfos{grid-template-columns:1fr}}
+/* 手機版：縮小字級與卡片，避免統計卡與篩選列佔滿畫面 */
+@media(max-width:699px){
+  .hero{padding:calc(16px + env(safe-area-inset-top,0px)) 14px 14px}
+  .hero h1{font-size:1.22rem;margin-bottom:5px}
+  .hero p{font-size:.82rem;line-height:1.55}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .stat{min-width:0;padding:7px 8px;border-radius:10px}
+  .stat b{font-size:.95rem;white-space:nowrap}
+  .stat span{display:block;font-size:.68rem;line-height:1.35;margin-top:2px}
+  .wrap{padding:10px 10px 32px}
+  .tabs{padding:4px;border-radius:12px}
+  .tab{font-size:.88rem;line-height:1.35;padding:9px 4px;min-height:38px}
+  .controls{padding:8px 0 4px}
+  .search{padding:9px 12px;border-radius:10px}
+  .row{gap:6px;margin-top:6px}
+  select{flex:1 1 0;min-width:0;font-size:.92rem;padding:7px 8px}
+  .filter-label{font-size:.78rem;margin-top:10px}
+  .chips{gap:6px;margin-top:7px}
+  .chip{font-size:.85rem;padding:6px 11px;min-height:36px}
+  .count{font-size:.84rem;margin:10px 2px 7px}
+  .grid{gap:10px}
+  .grid>*,.card{min-width:0}
+  .card{padding:13px;border-radius:14px;overflow-wrap:anywhere}
+  .card h2{font-size:1rem}
+  .meta{font-size:.82rem;line-height:1.55}
+  .badges{gap:5px;margin-bottom:8px}
+  .badge{font-size:.72rem;padding:3px 8px}
+  .price{padding:8px 6px}
+  .price b{font-size:1.02rem}
+  .detail{font-size:.88rem}
+  table{font-size:.84rem}
+  th,td{padding:6px 4px}
+  .rinfos{grid-template-columns:1fr 1fr;gap:8px}
+  .rinfo,.rprice{padding:8px 10px}
+  .rinfo b,.rprice b{font-size:.9rem}
+  .range-intro{font-size:.85rem}
+  footer{padding:0 14px 36px;font-size:.82rem}
+}
 </style>
 </head>
 <body>
 <header class="hero">
   <h1>⛳ 全台高爾夫球場價格查詢</h1>
   <p>全台灣球場的來賓、同組、團體與會員票價一次查清，兩大來源交叉核對，價格不同會特別標示；每個價格旁都註明最後更新時間。也可以用特別分類找球場：適合新手、9 洞球場、有 9 洞方案、球場難易度、有練習場、三區／四區球道、Google 4 星以上。收錄 62 座球場（含 5 座 9 洞球場：嘉光、鴻禧太平、中興新村、大衛營、海軍左營；台豐、北投國華有 9 洞方案，台北球場附設短九洞）。另有獨立「練習場」分頁，查全台 118 處練習場（含 5 座短九洞／小九洞）的營業時間與收費，短九洞直接顯示平日／假日果嶺費。球場與練習場都附 Google 星等與評論數，營業狀態、營業時間與電話於 2026/12/31 依 Google 商家資訊查證更新（球場 57 座營業中、5 座已停業；練習場 94 處營業中、24 處營業狀態待確認，多為僅有球場本體商家頁、並非停業）；既有價格無異動，維持原查證日期（多為 2026/12/21），2026/12/31 新增的 22 處練習場價格查證日為當日、無近期價格者標「待查證」，價格旁註明最後更新時間。</p>
-  <p id="live-status" style="margin-top:10px;font-size:.85rem;opacity:.92">正在向來源網站抓取最新價格…</p>
+  <p id="live-status" style="margin-top:10px;opacity:.92">正在向來源網站抓取最新價格…</p>
   <div class="stats">
     <div class="stat"><b id="st-total">–</b><span>收錄球場</span></div>
     <div class="stat"><b id="st-min">–</b><span>平日來賓最低</span></div>
